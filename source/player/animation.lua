@@ -73,9 +73,6 @@ function anim:animate()
     if self.current_frame_id > 6 then
         self.current_frame_id = 1
     end
-
-    self.current_raw_image = self.raw_image[self.state .. "_" .. self.direction]
-    self.current_frame = self[self.state][self.direction][self.current_frame_id]
 end
 
 
@@ -92,6 +89,8 @@ end
 ---@param x number
 ---@param y number
 function anim:draw(x, y)
+    self.current_raw_image = self.raw_image[self.state .. "_" .. self.direction]
+    self.current_frame = self[self.state][self.direction][self.current_frame_id]
     love.graphics.draw(self.current_raw_image, self.current_frame, x, y, 0, 1, 1, self.quad_size / 2, self.quad_size / 2)
 end
 
