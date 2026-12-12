@@ -22,7 +22,7 @@ function Player:update(dt)
 end
 
 function Player:draw(debug)
-    anim:draw(move.x, move.y)
+    anim:draw(move.x, move.y - move.z)
     physics:debug_mode(debug)
 end
 
@@ -33,6 +33,12 @@ end
 -- =))
 function Player:test()
     print("Everything is not very ok :)")
+end
+
+function Player:jump(key)
+    if key == "space" then
+        move:jump()
+    end
 end
 
 return Player

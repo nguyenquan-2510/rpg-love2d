@@ -44,4 +44,5 @@ function love.keypressed(key)
     if key == "z" then
         DEBUGMODE = not DEBUGMODE
     end
+    Player:jump(key)
 end

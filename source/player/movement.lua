@@ -14,6 +14,12 @@ function move:init(x, y)
 
     self.x = x or 100
     self.y = y or 100
+
+    -- For jump action
+    self.z = 0
+    self.z_velocity = 0
+    self.gravity = 360
+    self.can_jump = true
 end
 
 function move:update(dt)
@@ -49,6 +55,25 @@ function move:update(dt)
         anim.state = "run"
     else
         anim.state = "idle"
+    end
+
+    move:z_update(dt)
+end
+
+function move:z_update(dt)
+    self.z_velocity = self.z_velocity - self.gravity * dt
+    self.z = self.z + self.z_velocity * dt
+    if self.z <= 0 then
+        self.z = 0
+        self.z_velocity = 0
+        self.can_jump = true
+    end
+end
+
+function move:jump()
+    if self.can_jump then
+        self.z_velocity = 150
+        self.can_jump = false
     end
 end
 
