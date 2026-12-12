@@ -7,8 +7,10 @@ function physics:init(world)
     physics.body:setFixedRotation(true)
     physics.width = 16
     physics.height = 8
-    physics.shape = love.physics.newRectangleShape(0, 4, physics.width, physics.height)
+    physics.shape = love.physics.newPolygonShape( -3, 0,   3, 0,   6, 3,   6, 5,
+     3, 8,  -3, 8,  -6, 5,  -6, 3)
     physics.fixture = love.physics.newFixture(physics.body, physics.shape)
+    physics.fixture:setFriction(0)
 end
 
 function physics:update(dt)
@@ -23,9 +25,7 @@ end
 function physics:debug_mode(debug)
     if debug then
         love.graphics.setColor(1, 0, 0, 1)
-        local x = move.x - physics.width / 2
-        local y = move.y
-        love.graphics.rectangle("line", x, y, physics.width, physics.height)
+        love.graphics.polygon("line", physics.body:getWorldPoints(physics.shape:getPoints()))
         love.graphics.setColor(1, 1, 1, 1)
     end
 end
