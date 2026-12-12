@@ -18,7 +18,8 @@ function move:init(x, y)
     -- For jump action
     self.z = 0
     self.z_velocity = 0
-    self.gravity = 360
+    self.gravity = 600
+    self.jump_amount = 150
     self.can_jump = true
 end
 
@@ -72,7 +73,7 @@ end
 
 function move:jump()
     if self.can_jump then
-        self.z_velocity = 150
+        self.z_velocity = self.jump_amount
         self.can_jump = false
     end
 end

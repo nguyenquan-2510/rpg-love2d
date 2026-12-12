@@ -11,6 +11,7 @@ function love.load()
 
     MAP = STI("map/lua/1.lua", {"box2d"})
     WORLD = love.physics.newWorld(0, 0, true)
+    WORLD:setCallbacks(begin_contact, end_contact)
 
     MAP:box2d_init(WORLD)
     Player:load(WORLD)
@@ -45,4 +46,12 @@ function love.keypressed(key)
         DEBUGMODE = not DEBUGMODE
     end
     Player:jump(key)
+end
+
+function begin_contact(a, b, collision)
+    Player:begin_contact(a, b, collision)
+end
+
+function end_contact(a, b, collision)
+    Player:end_contact(a, b, collision)
 end
