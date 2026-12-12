@@ -1,11 +1,11 @@
+love.graphics.setDefaultFilter("nearest", "nearest")
+
 local STI = require "sti"
 local Player = require "source.player"
 
 function love.load()
     love.window.setMode(1280, 720, {fullscreen=false, resizable=false})
     love.window.setTitle("RPG v1")
-
-    love.graphics.setDefaultFilter("nearest", "nearest")
 
     MAP = STI("map/lua/1.lua", {"box2d"})
     WORLD = love.physics.newWorld(0, 0, true)
