@@ -1,10 +1,10 @@
 local anim = {}
 
-anim.interval = 0.2
+anim.interval = 0.1
 
 anim.default_state = "idle"
 anim.state = anim.default_state
-anim.default_direction = "left"
+anim.default_direction = "down"
 anim.direction = anim.default_direction
 
 anim.raw_image = {}
@@ -43,6 +43,9 @@ function anim:init()
     local quad_y = 0
 
     for i, dir in ipairs(anim_direction) do
+        counter = 0
+        quad_x = 0
+
         for j = 1, 6, 1 do
             local idle_frame = love.graphics.newQuad(quad_x, quad_y, quad_size, quad_size, anim.raw_image["idle_" .. dir])
             local run_frame = love.graphics.newQuad(quad_x, quad_y, quad_size, quad_size, anim.raw_image["run_" .. dir])
