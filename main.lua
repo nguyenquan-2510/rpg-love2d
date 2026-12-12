@@ -3,6 +3,8 @@ love.graphics.setDefaultFilter("nearest", "nearest")
 local STI = require "sti"
 local Player = require "source.player"
 
+local DEBUGMODE = false
+
 function love.load()
     love.window.setMode(1280, 720, {fullscreen=false, resizable=false})
     love.window.setTitle("RPG v1")
@@ -16,6 +18,8 @@ end
 
 function love.update(dt)
     Player:update(dt)
+    WORLD:update(dt)
+    Player:sync()
 end
 
 function love.draw()
@@ -23,6 +27,21 @@ function love.draw()
     love.graphics.push()
     love.graphics.scale(2.5, 2.5)
     MAP:draw(0, 0, 2.5, 2.5)
-    Player:draw()
+
+    -- Debug mode
+    if DEBUGMODE then
+        love.graphics.setColor(1, 0, 0, 1)
+        MAP:box2d_draw()
+        love.graphics.setColor(1, 1, 1, 1)
+    end
+
+    Player:draw(DEBUGMODE)
     love.graphics.pop()
+end
+
+
+function love.keypressed(key)
+    if key == "z" then
+        DEBUGMODE = not DEBUGMODE
+    end
 end

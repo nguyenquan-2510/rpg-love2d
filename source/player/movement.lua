@@ -50,9 +50,6 @@ function move:update(dt)
     else
         anim.state = "idle"
     end
-
-    self.x = self.x + self.x_velocity * dt
-    self.y = self.y + self.y_velocity * dt
 end
 
 return move
