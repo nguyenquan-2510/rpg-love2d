@@ -10,7 +10,7 @@ Player.x = 100
 Player.y = 100
 
 function Player:load()
-    anim:init(Player.x, Player.y)
+    anim:init()
     move:init(Player.x, Player.y)
 end
 

@@ -5,9 +5,9 @@ anim.interval = 0.1
 anim.default_state = "idle"
 ---@type "idle" | "run" By default, the state is set to idle
 anim.state = anim.default_state
----@type "down"|"up"|"left"|"right" The default direction is set to down
-anim.default_direction = "down"
 
+anim.default_direction = "down"
+---@type "down"|"up"|"left"|"right" The default direction is set to down
 anim.direction = anim.default_direction
 
 anim.raw_image = {}
@@ -24,8 +24,8 @@ anim.run.right = {}
 anim.run.up = {}
 anim.run.down = {}
 
-
-function anim:init(x, y)
+-- Initialize animation frames
+function anim:init()
     -- Used for initializing animation
     local anim_direction = {"left", "right", "up", "down"}
     local img_dir = "assets/character/"
@@ -40,9 +40,9 @@ function anim:init(x, y)
     end
 
     -- Generating frames
-    local quad_size = 16
+    anim.quad_size = 16
     local counter = 0
-    local quad_x = counter * 16
+    local quad_x = counter * anim.quad_size
     local quad_y = 0
 
     for i, dir in ipairs(anim_direction) do
@@ -50,27 +50,23 @@ function anim:init(x, y)
         quad_x = 0
 
         for j = 1, 6, 1 do
-            local idle_frame = love.graphics.newQuad(quad_x, quad_y, quad_size, quad_size, anim.raw_image["idle_" .. dir])
-            local run_frame = love.graphics.newQuad(quad_x, quad_y, quad_size, quad_size, anim.raw_image["run_" .. dir])
+            local idle_frame = love.graphics.newQuad(quad_x, quad_y, anim.quad_size, anim.quad_size, anim.raw_image["idle_" .. dir])
+            local run_frame = love.graphics.newQuad(quad_x, quad_y, anim.quad_size, anim.quad_size, anim.raw_image["run_" .. dir])
 
             anim.idle[dir][j] = idle_frame
             anim.run[dir][j] = run_frame
 
             counter = counter + 1
-            quad_x = counter * 16
+            quad_x = counter * anim.quad_size
         end
     end
 
     anim.current_raw_image = anim.raw_image[anim.state .. "_" .. anim.direction]
     anim.current_frame_id = 1
     anim.current_frame = anim[anim.state][anim.direction][anim.current_frame_id]
-
-    anim.x = x or 100
-    anim.y = y or 100
 end
 
 -- Animating sprite
-
 function anim:animate()
     self.current_frame_id = self.current_frame_id + 1
 
@@ -84,7 +80,6 @@ end
 
 
 local time = 0
-
 function anim:update(dt)
     time = time + dt
     if time > anim.interval then
@@ -93,8 +88,11 @@ function anim:update(dt)
     end
 end
 
+-- Draw the animated character, center the frames
+---@param x number
+---@param y number
 function anim:draw(x, y)
-    love.graphics.draw(self.current_raw_image, self.current_frame, x, y)
+    love.graphics.draw(self.current_raw_image, self.current_frame, x, y, 0, 1, 1, x - self.quad_size / 2, y - self.quad_size / 2)
 end
 
 return anim
