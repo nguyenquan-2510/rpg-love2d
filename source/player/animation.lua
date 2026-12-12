@@ -3,8 +3,11 @@ local anim = {}
 anim.interval = 0.1
 
 anim.default_state = "idle"
+---@type "idle" | "run" By default, the state is set to idle
 anim.state = anim.default_state
+---@type "down"|"up"|"left"|"right" The default direction is set to down
 anim.default_direction = "down"
+
 anim.direction = anim.default_direction
 
 anim.raw_image = {}
