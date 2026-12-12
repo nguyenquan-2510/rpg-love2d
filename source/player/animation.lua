@@ -22,7 +22,7 @@ anim.run.up = {}
 anim.run.down = {}
 
 
-function anim:init()
+function anim:init(x, y)
     -- Used for initializing animation
     local anim_direction = {"left", "right", "up", "down"}
     local img_dir = "assets/character/"
@@ -62,6 +62,8 @@ function anim:init()
     anim.current_frame_id = 1
     anim.current_frame = anim[anim.state][anim.direction][anim.current_frame_id]
 
+    anim.x = x or 100
+    anim.y = y or 100
 end
 
 -- Animating sprite
@@ -88,8 +90,8 @@ function anim:update(dt)
     end
 end
 
-function anim:draw()
-    love.graphics.draw(self.current_raw_image, self.current_frame, 100, 100)
+function anim:draw(x, y)
+    love.graphics.draw(self.current_raw_image, self.current_frame, x, y)
 end
 
 return anim
