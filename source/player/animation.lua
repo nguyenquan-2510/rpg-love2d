@@ -92,7 +92,7 @@ end
 ---@param x number
 ---@param y number
 function anim:draw(x, y)
-    love.graphics.draw(self.current_raw_image, self.current_frame, x, y, 0, 1, 1, x - self.quad_size / 2, y - self.quad_size / 2)
+    love.graphics.draw(self.current_raw_image, self.current_frame, x, y, 0, 1, 1, self.quad_size / 2, self.quad_size / 2)
 end
 
 return anim
