@@ -11,6 +11,7 @@ function love.load()
     WORLD = love.physics.newWorld(0, 0, true)
 
     MAP:box2d_init(WORLD)
+    Player:load()
 end
 
 function love.update(dt)

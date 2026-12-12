@@ -30,8 +30,8 @@ function anim:init()
     -- Loading resources
     for i = 1, 4, 1 do
         local direction = anim_direction[i]
-        local idle_raw = love.graphics.newImage(img_dir .. "idle_" .. direction)
-        local run_raw = love.graphics.newImage(img_dir .. "run_" .. direction)
+        local idle_raw = love.graphics.newImage(img_dir .. "idle_" .. direction .. ".png")
+        local run_raw = love.graphics.newImage(img_dir .. "run_" .. direction .. ".png")
         anim.raw_image["idle_" .. direction] = idle_raw
         anim.raw_image["run_" .. direction] = run_raw
     end
@@ -49,6 +49,9 @@ function anim:init()
 
             anim.idle[dir][j] = idle_frame
             anim.run[dir][j] = run_frame
+
+            counter = counter + 1
+            quad_x = counter * 16
         end
     end
 
