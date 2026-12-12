@@ -9,6 +9,7 @@ local move = Player.movement
 Player.x = 100
 Player.y = 100
 
+-- Load all the stuff related to the player (movement script, animation, physics, etc)
 function Player:load()
     anim:init()
     move:init(Player.x, Player.y)

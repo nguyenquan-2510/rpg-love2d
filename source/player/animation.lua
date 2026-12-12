@@ -85,7 +85,7 @@ function anim:update(dt)
     end
 end
 
--- Draw the animated character, center the frames
+-- Draw the animated sprite centered on the player's position
 ---@param x number
 ---@param y number
 function anim:draw(x, y)
