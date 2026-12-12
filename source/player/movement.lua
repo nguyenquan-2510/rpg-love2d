@@ -10,7 +10,7 @@ function move:init(x, y)
     self.x_velocity = 0
     self.y_velocity = 0
     self.max_speed = 200
-    self.friction = 500
+    self.friction = 300
 
     self.x = x or 100
     self.y = y or 100
@@ -47,6 +47,8 @@ function move:update(dt)
 
     if self.x_velocity ~= 0 or self.y_velocity ~= 0 then
         anim.state = "run"
+    else
+        anim.state = "idle"
     end
 
     self.x = self.x + self.x_velocity * dt
