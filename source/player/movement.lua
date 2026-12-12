@@ -6,6 +6,7 @@ local move = {}
 local key_down = love.keyboard.isDown
 
 function move:init(x, y)
+    -- Basic stats
     self.acceleration = 1000
     self.x_velocity = 0
     self.y_velocity = 0
@@ -18,8 +19,8 @@ function move:init(x, y)
     -- For jump action
     self.z = 0
     self.z_velocity = 0
-    self.gravity = 600
-    self.jump_amount = 150
+    self.gravity = 1000
+    self.jump_amount = 200
     self.can_jump = true
 end
 

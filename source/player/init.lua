@@ -19,6 +19,9 @@ function Player:update(dt)
     anim:update(dt)
     move:update(dt)
     physics:update(dt)
+
+    -- Jump through objects (eventhough it can jump through all stuff cuz it's a sensor at that time)
+    physics.fixture:setSensor(move.z > 0)
 end
 
 function Player:draw(debug)
@@ -48,11 +51,13 @@ function Player:test()
     print("Everything is not very ok :)")
 end
 
-function Player:begin_contact(a, b, collision)
-    if a == physics.body or b == physics.body then return end
+function Player:begin_contact(a, b, contact)
 end
 
-function Player:end_contact(a, b, collision)
+function Player:end_contact(a, b, contact)
+end
+
+function Player:pre_solve(a, b, contact)
 end
 
 return Player
